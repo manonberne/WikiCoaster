@@ -17,6 +17,7 @@
                 <th>Park</th>
                 <th>Categorys</th>
                 <th>Description</th>
+                <th>Author</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -36,6 +37,7 @@
                         {% endfor %}
                     </td>
                     <td>{{ coaster.description }}</td>
+                    <td>{{ coaster.author ? coaster.author.username : '-' }}</td>
                     <td>
                         {% if is_granted('ROLE_USER') %}
                         <a href="{{ path('app_coaster_edit', {'id':coaster.id}) }}" class="btn btn-primary">Modifier</a>

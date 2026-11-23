@@ -11,6 +11,8 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Doctrine\ORM\EntityRepository;
+use App\Entity\User;
 
 class CoasterType extends AbstractType
 {
@@ -28,12 +30,16 @@ class CoasterType extends AbstractType
                 'choice_label' => 'name',
                 'multiple' => true,
                 'expanded' => true,
-                'query_builder' => function (EntityManagerInterface $er) : QueryBuilder {
+                'query_builder' => function (EntityRepository $er) {
                     return $er->createQueryBuilder('cat')
                         ->orderBy('cat.name', 'ASC');
                 },
             ])
             ->add('description')
+            ->add('author', EntityType::class, [
+                'class' => User::class,
+                'choice_label' => 'username',
+            ])
 
         ;
     }
