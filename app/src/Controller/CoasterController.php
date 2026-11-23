@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Coaster;
 use App\Form\CoasterType;
 use App\Repository\CoasterRepository;
+use App\Security\Voter\CoasterVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,11 +24,15 @@ class CoasterController extends AbstractController
         $form = $this->createForm(CoasterType::class, $entity);
 
         $form->handleRequest($request);
+        $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            $user = $this->getUser();
+            $entity->setAuthor($user);
+
             $em->persist($entity);//Ajoute l'entité dans le manager
             $em->flush();//exécute les requetes
 
-            return $this->redirectToRoute('app_base_home');
+            return $this->redirectToRoute('/coaster/index');
         }
  
 
@@ -46,7 +51,8 @@ class CoasterController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function edit(Coaster $entity, Request $request, EntityManagerInterface $em)
     {
-       
+        $this->denyAccessUnlessGranted(CoasterVoter::EDIT, $entity);   
+
         $form = $this->createForm(CoasterType::class, $entity);
 
         $form->handleRequest($request);
