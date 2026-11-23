@@ -2,7 +2,9 @@
 
 {% block body %}
 <div class="flex justify-end my-4">
+    {% if is_granted('ROLE_USER') %}
     <a class="btn btn-neutral" href="{{ path('app_coaster_add') }}">Nouveau coaster</a>
+    {% endif %}
 </div>
 <div>
     <table class="table">
@@ -35,8 +37,10 @@
                     </td>
                     <td>{{ coaster.description }}</td>
                     <td>
+                        {% if is_granted('ROLE_USER') %}
                         <a href="{{ path('app_coaster_edit', {'id':coaster.id}) }}" class="btn btn-primary">Modifier</a>
                         <a href="{{ path('app_coaster_delete', {'id':coaster.id}) }}" class="btn btn-danger">Supprimer</a>
+                        {% endif %}
                     </td>
                 </tr>
             {% endfor %}
