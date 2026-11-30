@@ -47,6 +47,11 @@ class Coaster
     #[ORM\JoinColumn(nullable: false)]
     private ?User $author = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?bool $published = null;
+
+
+
     public function __construct()
     {
         $this->Categorys = new ArrayCollection();
@@ -176,4 +181,17 @@ class Coaster
 
         return $this;
     }
+
+    public function isPublished(): ?bool
+    {
+        return $this->published;
+    }
+
+    public function setPublished(?bool $published): static
+    {
+        $this->published = $published;
+
+        return $this;
+    }
+
 }

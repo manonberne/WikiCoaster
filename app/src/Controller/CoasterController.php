@@ -24,7 +24,6 @@ class CoasterController extends AbstractController
         $form = $this->createForm(CoasterType::class, $entity);
 
         $form->handleRequest($request);
-        $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $user = $this->getUser();
             $entity->setAuthor($user);
@@ -32,7 +31,7 @@ class CoasterController extends AbstractController
             $em->persist($entity);//Ajoute l'entité dans le manager
             $em->flush();//exécute les requetes
 
-            return $this->redirectToRoute('/coaster/index');
+            return $this->redirectToRoute('app_coaster_index');
         }
  
 
@@ -42,7 +41,7 @@ class CoasterController extends AbstractController
     #[Route('/coaster/index')]
     public function index(CoasterRepository $repository): Response
     {
-        $coasters = $repository->findAll();
+        $coasters = $repository->findFiltered();
 
         return $this->render('coaster/index.html.twig', ['coasters' => $coasters]);
     }

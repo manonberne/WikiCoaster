@@ -37,17 +37,24 @@
                     <a href="/category" class="py-2 bg-base-300 text-center text-base-content rounded hover:bg-neutral hover:text-neutral-content transition">
                         Category
                     </a>
-                    {% if is_granted('ROLE_USER') %}
+                    {% if is_granted('ROLE_ADMIN') %}
                     <a href="/user" class="py-2 bg-base-300 text-center text-base-content rounded hover:bg-neutral hover:text-neutral-content transition">
                         Users
                     </a>
                     {% endif %}
+                    {% if not is_granted('ROLE_USER') %}
                     <a href="/register" class="py-2 bg-base-300 text-center text-base-content rounded hover:bg-neutral hover:text-neutral-content transition">
                         S'inscrire
                     </a>
                     <a href="/login" class="py-2 bg-base-300 text-center text-base-content rounded hover:bg-neutral hover:text-neutral-content transition">
                         Se connecter
                     </a>
+                    {% endif %}
+                    {% if is_granted('ROLE_USER') %}
+                        <a href="{{ logout_path() }}" class="py-2 bg-base-300 text-center text-base-content rounded hover:bg-neutral hover:text-neutral-content transition">
+                            Se déconnecter
+                        </a>
+                    {% endif %}
                 </div>
             </div>
             <div class="p-4 flex-grow-1">
